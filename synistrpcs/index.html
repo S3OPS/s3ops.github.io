@@ -531,6 +531,15 @@
   }
   .contact-box h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(25px, 4.4vw, 34px); font-weight: 700; margin-bottom: 12px; }
   .contact-box p { color: var(--muted); max-width: 520px; margin: 0 auto 10px; }
+
+  /* contact form */
+  .cform { margin-top: 24px; text-align: left; display: grid; gap: 12px; }
+  .cform label { font-size: 14px; color: var(--faint); display: grid; gap: 6px; }
+  .cform input, .cform textarea { background: #0a0d0a; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; color: #eef2ee; font: inherit; font-size: 16px; width: 100%; }
+  .cform input:focus, .cform textarea:focus { outline: 2px solid var(--green-dim); border-color: var(--green-dim); }
+  .cform .btn { justify-self: start; }
+  .hero-email { margin-top: 14px; font-size: 15px; color: var(--faint); }
+  .hero-email a { color: var(--green); }
   .email-btn {
     display: inline-block;
     background: var(--green);
@@ -624,9 +633,11 @@
   </div>
 
   <div class="hero-actions">
-    <a class="btn btn-primary" href="mailto:Synistrpcs@gmail.com">Email Synistrpcs@gmail.com</a>
+    <a class="btn btn-primary" href="tel:+12543246226">Call (254) 324-6226</a>
+    <a class="btn btn-primary" href="sms:+12543246226">Text me</a>
     <a class="btn btn-ghost" href="#services">See the flat prices</a>
   </div>
+  <p class="hero-email">Prefer email? <a href="mailto:Synistrpcs@gmail.com">Synistrpcs@gmail.com</a></p>
 
   <div class="hero-trust">
     <span>Flat price agreed before I start</span>
@@ -906,7 +917,7 @@
   <div class="wrap">
     <div class="contact-box">
       <h2>Get in touch</h2>
-      <p>Call or text, or email — I read and reply in the evening, after my day job, usually the same evening.</p>
+      <p>Call or text, use the form, or email — I read and reply in the evening, after my day job, usually the same evening. The form lands straight in my inbox; if you email instead, these three things help:</p>
       <a class="email-btn" href="tel:+12543246226">(254) 324-6226</a>
       <a class="email-btn" href="mailto:Synistrpcs@gmail.com">Synistrpcs@gmail.com</a>
       <ul class="contact-tips">
@@ -914,6 +925,22 @@
         <li>What the computer is doing wrong — your own words are fine</li>
         <li>Laptop or desktop, if you know</li>
       </ul>
+      <form class="cform" action="https://formsubmit.co/Synistrpcs@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New enquiry from the Synistrpcs website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://s3ops.github.io/synistrpcs/thanks.html">
+        <input type="text" name="_honey" style="display:none">
+        <label>Your name
+          <input type="text" name="name" required autocomplete="name">
+        </label>
+        <label>Your phone number or email — so I can reply
+          <input type="text" name="contact" required>
+        </label>
+        <label>What's going on?
+          <textarea name="message" rows="4" required placeholder="What the computer is doing wrong — your own words are fine. Laptop or desktop, if you know."></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Send it to me</button>
+      </form>
     </div>
   </div>
 </section>
